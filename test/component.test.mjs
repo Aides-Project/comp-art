@@ -160,3 +160,32 @@ test('All Art entry labels match the manifest and UI references resolve in both 
     if (/^(page|tile)\./.test(key)) assert.ok(refs.includes(key), key)
   }
 })
+
+test('A newer rights restriction supersedes any previous open image claim for the same object', () => {
+  for (const operation of ['object', 'objectagent']) {
+    const [earlier, later] = positive(operation).filter(row => row.output.status === 'ok').map(row => row.output)
+    const [before] = earlier.items
+    const [after] = later.items
+    assert.equal(before.objectID, after.objectID)
+    assert.equal(before.objectURL, after.objectURL)
+    assert.ok(Date.parse(after.metadataDate) > Date.parse(before.metadataDate))
+    assert.equal(before.openImage, true)
+    assert.equal(after.openImage, false)
+    assert.doesNotMatch(after.citation, /Open Access image/)
+    assert.ok(after.citation.includes(after.objectURL))
+    if (operation === 'object') {
+      assert.equal(later.favoriteCitation, after.citation)
+      assert.equal(later.favoriteRevision, after.metadataDate)
+    }
+  }
+})
+
+test('The final search window keeps its last ID and stops issuing continuations at 10,000', () => {
+  const { input, output } = positive('search').find(row => row.output.status === 'refine')
+  assert.ok(input.cursor)
+  assert.equal(output.offset + output.items.length, 10000)
+  assert.ok(output.total > 10000)
+  assert.equal(output.refine, true)
+  assert.equal(output.next, undefined)
+  assert.equal(output.summary[0].next, undefined)
+})
