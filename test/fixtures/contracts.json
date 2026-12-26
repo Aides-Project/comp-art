@@ -1512,7 +1512,8 @@
       "query": "Rembrandt",
       "hasImages": "true",
       "artistOrCulture": "true",
-      "limit": "3"
+      "limit": "3",
+      "cursor": "12b6d788-cd3b-4047-bb82-1c86d883402f"
     },
     "expect": "accept",
     "output": {
@@ -1523,7 +1524,11 @@
       "total": 10001,
       "offset": 9999,
       "refine": true,
-      "items": [],
+      "items": [
+        {
+          "objectID": "10000"
+        }
+      ],
       "summary": [
         {
           "status": "refine",
@@ -2183,5 +2188,82 @@
       "version": 1
     },
     "expect": "deny"
+  },
+  {
+    "connector": "met",
+    "operation": "object",
+    "caller": "view",
+    "input": {
+      "objectID": "334627"
+    },
+    "expect": "accept",
+    "output": {
+      "status": "ok",
+      "source": "met",
+      "language": "en",
+      "fetched": "2026-01-03T10:32:17Z",
+      "items": [
+        {
+          "objectID": "334627",
+          "accessionNumber": "EX.1",
+          "title": "Example print",
+          "artistDisplayName": "Example maker",
+          "objectDate": "ca. 1630–40",
+          "medium": "Etching",
+          "creditLine": "Example gift",
+          "metadataDate": "2026-01-03T08:32:17Z",
+          "objectURL": "https://www.metmuseum.org/art/collection/search/334627",
+          "openImage": false,
+          "citation": "Example print · The Metropolitan Museum of Art · Example gift · https://www.metmuseum.org/art/collection/search/334627 · Metadata only at capture",
+          "department": "Drawings and Prints",
+          "culture": "",
+          "dimensions": "10 × 20 cm",
+          "rightsAndReproduction": "Rights reserved"
+        }
+      ],
+      "summary": [
+        {
+          "status": "ok",
+          "source": "met",
+          "language": "en",
+          "fetched": "2026-01-03T10:32:17Z"
+        }
+      ],
+      "favoriteTitle": "Example print",
+      "favoriteID": "334627",
+      "favoriteRevision": "2026-01-03T08:32:17Z",
+      "favoriteURL": "https://www.metmuseum.org/art/collection/search/334627",
+      "favoriteCitation": "Example print · The Metropolitan Museum of Art · Example gift · https://www.metmuseum.org/art/collection/search/334627 · Metadata only at capture"
+    }
+  },
+  {
+    "connector": "met",
+    "operation": "objectagent",
+    "caller": "agent",
+    "input": {
+      "objectID": "334627"
+    },
+    "expect": "accept",
+    "output": {
+      "status": "ok",
+      "source": "met",
+      "language": "en",
+      "fetched": "2026-01-03T10:32:17Z",
+      "items": [
+        {
+          "objectID": "334627",
+          "accessionNumber": "EX.1",
+          "title": "Example print",
+          "artistDisplayName": "Example maker",
+          "objectDate": "ca. 1630–40",
+          "medium": "Etching",
+          "creditLine": "Example gift",
+          "metadataDate": "2026-01-03T08:32:17Z",
+          "objectURL": "https://www.metmuseum.org/art/collection/search/334627",
+          "openImage": false,
+          "citation": "Example print · The Metropolitan Museum of Art · Example gift · https://www.metmuseum.org/art/collection/search/334627 · Metadata only at capture"
+        }
+      ]
+    }
   }
 ]
