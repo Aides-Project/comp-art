@@ -1,12 +1,66 @@
 {
   "schemaVersion": 1,
-  "id": "writing",
-  "name": "Writing",
+  "id": "art",
+  "name": "Art",
   "version": "1.0.0",
-  "minAidesVersion": "0.5.0",
-  "description": "Polish a paragraph while preserving its meaning.",
+  "minAidesVersion": "0.8.3",
+  "description": "Browse artworks and check image rights in The Met collection.",
   "license": "MIT",
+  "keywords": [
+    "The Met",
+    "museum",
+    "print",
+    "citation",
+    "大都会艺术博物馆",
+    "馆藏",
+    "图注",
+    "版画"
+  ],
+  "connectors": [
+    {
+      "id": "met",
+      "name": "The Metropolitan Museum of Art",
+      "entry": "connector/met.json"
+    }
+  ],
+  "views": [
+    {
+      "id": "met",
+      "name": "Explore The Met",
+      "entry": "views/met.json",
+      "requires": [
+        "connector:met"
+      ]
+    }
+  ],
   "skills": [
-    { "id": "example", "name": "Edit prose", "entry": "skills/example/SKILL.md" }
+    {
+      "id": "art",
+      "name": "Compare works at The Met",
+      "entry": "skills/art/SKILL.md",
+      "requires": [
+        "connector:met"
+      ],
+      "aliases": [
+        "The Met collection",
+        "Artwork captions",
+        "大都会艺术博物馆馆藏",
+        "核对图注"
+      ],
+      "examples": [
+        "Find three prints at The Met for a handout. Compare dates and techniques and give each a caption.",
+        "在大都会艺术博物馆找三幅可用于讲义的版画，比较年代和技法，给每幅配一行图注。"
+      ]
+    }
+  ],
+  "widgets": [
+    {
+      "id": "met",
+      "name": "Saved works from The Met",
+      "entry": "widgets/met.json",
+      "requires": [
+        "connector:met"
+      ]
+    }
   ]
 }
