@@ -12,5 +12,5 @@
 
 ### Security
 
-- Enable Art in an Area on compatible Aides 0.8.3 or newer clients and hosts. Choose display, storage and model use separately.
+- Enable Art in an Area on compatible clients and hosts. Choose display, storage and model use separately.
 - Image previews expire. Bookmarks exclude images and image addresses. Removal checks record and dataset versions.
