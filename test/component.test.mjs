@@ -78,3 +78,59 @@ test('Each operation has positive and rejected examples and all remote reads exe
     }
   }
 })
+
+test('A bookmark is one versioned, reviewed citation. Only a View can add or remove it', () => {
+  assert.equal(met.operations.length, 8)
+  const { saved, save, remove } = operations
+  assert.equal(met.datasets.length, 1)
+  const [slot] = met.datasets
+  assert.deepEqual([slot.id, slot.version, slot.collections.length], ['met', 1, 1])
+  const [collection] = slot.collections
+  const row = collection.schema
+  assert.equal(collection.id, 'bookmarks')
+  assert.deepEqual(collection.unique, ['id'])
+  assert.equal(row.additionalProperties, false)
+  assert.deepEqual(row.properties.source.enum, ['met'])
+  assert.deepEqual(row.properties.language.enum, ['en'])
+  assert.deepEqual(row.required, ['id', 'source', 'language', 'title', 'objectID', 'revision', 'fetched', 'permalink', 'citation'])
+  assert.deepEqual(row.required, Object.keys(row.properties))
+  assert.equal(row.properties.revision.maxLength, operations.object.output.properties.favoriteRevision.maxLength)
+  assert.deepEqual(save.input.properties.records.items, row)
+  assert.deepEqual(save.input.required.sort(), ['records', 'revision'])
+  assert.equal(save.input.properties.records.maxItems, 1)
+  assert.equal(save.input.properties.records.minItems, 1)
+  assert.deepEqual(remove.input.required.sort(), ['id', 'revision', 'version'])
+  const listed = saved.output.properties.items.items
+  assert.deepEqual(listed.properties, { ...row.properties, version: remove.input.properties.version })
+  assert.deepEqual(listed.required, [...row.required, 'version'])
+  assert.equal(listed.additionalProperties, false)
+  for (const [op, action, effect] of [[saved, 'list', 'read'], [save, 'commit', 'create'], [remove, 'delete', 'delete']]) {
+    assert.deepEqual(op.execution, { adapter: 'storage', action, slot: 'met', collection: 'bookmarks' })
+    assert.deepEqual(op.effects, [effect])
+    assert.deepEqual(op.availability, op === saved ? ['view', 'widget'] : ['view'])
+    assert.equal(op.input.additionalProperties, false)
+    assert.equal(op.output.additionalProperties, false)
+    assert.ok(op.output.required.includes('revision'))
+  }
+})
+
+test('Approved detail, local write and read keep the same citation and snapshot date', () => {
+  const detail = positive('object').find(x => x.output.status === 'ok').output
+  const [row] = detail.items
+  const [saved] = positive('save')[0].input.records
+  const [listed] = positive('saved').find(x => x.caller === 'widget' && x.output.total === 1).output.items
+  assert.deepEqual(saved, {
+    id: listed.id, source: detail.source, language: detail.language, title: detail.favoriteTitle,
+    objectID: detail.favoriteID, revision: detail.favoriteRevision, fetched: detail.fetched,
+    permalink: detail.favoriteURL, citation: detail.favoriteCitation
+  })
+  assert.deepEqual(listed, { ...saved, version: 1 })
+  assert.equal(saved.title, row.title)
+  assert.equal(saved.objectID, row.objectID)
+  assert.equal(saved.revision, row.metadataDate)
+  assert.equal(saved.permalink, row.objectURL)
+  assert.equal(saved.citation, row.citation)
+  for (const text of [row.creditLine, row.objectURL, 'The Metropolitan Museum of Art', 'CC0']) {
+    assert.ok(saved.citation.includes(text))
+  }
+})
