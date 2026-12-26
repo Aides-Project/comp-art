@@ -134,3 +134,29 @@ test('Approved detail, local write and read keep the same citation and snapshot 
     assert.ok(saved.citation.includes(text))
   }
 })
+
+test('All Art entry labels match the manifest and UI references resolve in both languages', async () => {
+  const { default: en } = await import('../component/locales/en.json', { with: { type: 'json' } })
+  const { default: zh } = await import('../component/locales/zh-Hans.json', { with: { type: 'json' } })
+  const { default: view } = await import('../component/views/met.json', { with: { type: 'json' } })
+  const { default: widget } = await import('../component/widgets/met.json', { with: { type: 'json' } })
+  assert.deepEqual(Object.keys(en).sort(), Object.keys(zh).sort())
+  assert.equal(en['component.name'], manifest.name)
+  assert.equal(en['component.description'], manifest.description)
+  for (const kind of ['skill', 'connector', 'widget', 'view']) {
+    const entries = manifest[kind + 's']
+    assert.equal(entries.length, 1)
+    const [entry] = entries
+    const key = kind + '.' + entry.id + '.name'
+    assert.equal(en[key], entry.name)
+    assert.match(zh[key], /\p{Script=Han}/u)
+    if (kind !== 'connector') assert.deepEqual(entry.requires, ['connector:met'])
+  }
+  const refs = Array.from(JSON.stringify([widget, view]).matchAll(/@l10n:([^"]+)/g), match => match[1])
+  assert.ok(refs.length)
+  for (const key of new Set([...refs, ...Object.keys(en)])) {
+    assert.ok(en[key]?.trim(), key)
+    assert.ok(zh[key]?.trim(), key)
+    if (/^(page|tile)\./.test(key)) assert.ok(refs.includes(key), key)
+  }
+})

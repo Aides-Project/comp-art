@@ -15,10 +15,10 @@ Search The Metropolitan Museum of Art collection, compare works by date and medi
 ## Getting started
 
 1. Install Art in a compatible workspace and enable it in an Area. Select The Metropolitan Museum of Art, enable the department, search and detail reads, and allow display. Keep the local list operation enabled and select a dataset managed by Art. With display alone you can search and open works. The bookmark list stays empty.
-2. Choose a department or enter an English search term. Use a keyword for the artist or culture filter. Supply both years for a date range. Approve the search and use the next page only with the same filters and page size. After edits or an expired page, start a new search.
-3. Copy a result ID into the object ID field and request the work. Check the original date wording and credit line. Copy the citation and compare it with another ID. If a preview expires or fails, open the work again to recheck access.
-4. To keep a citation, first enable storage and allow local changes in the source settings. Read the work again and approve saving within five minutes on the same device. Choose a saved row to remove it. On a conflict or missing receipt, refresh the list and check its contents before retrying.
-5. Add the widget to see local snapshots. Its reload reads only the workspace. Disable the source in the Area to stop access. Copy any needed citations before revoking storage or removing the binding.
+2. In **Explore The Met**, use **List departments** and enter the number in **Department ID**, or enter an English search term. Use a keyword for the artist or culture filter. Supply both years for a date range. Approve the search and use the next page only with the same filters and page size. After edits or an expired page, start a new search.
+3. Copy a result ID into the object ID field and request the work. Check the original date wording and credit line. Copy the citation and compare it with another ID. A supported host can ask you to confirm opening the original record. A saved snapshot only shows its address. If a preview expires or fails, open the work again to recheck access.
+4. To keep a citation, first enable storage and allow local changes in the source settings. Read the work again and approve saving within five minutes on the same device. Use **Compare saved captions** to review the dates and techniques together. Skip 20 or 40 records and reload for older groups. Return to zero for the newest. Expand one row to remove it. On a conflict or missing receipt, refresh the list and check its contents before retrying.
+5. Add **Saved works from The Met** to the dashboard using the same source and dataset. Reloading reads only the workspace, ordered by retrieval time. The widget cannot fetch images, share with Chat or edit bookmarks. Disable the source in the Area to stop access. Copy any needed citations before revoking storage or removing the binding.
 
 ## Examples
 
