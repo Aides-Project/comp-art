@@ -1,0 +1,1540 @@
+[
+  {
+    "connector": "met",
+    "operation": "departments",
+    "caller": "view",
+    "input": {},
+    "expect": "accept",
+    "output": {
+      "status": "ok",
+      "source": "met",
+      "language": "en",
+      "fetched": "2026-01-02T03:04:05Z",
+      "items": [
+        {
+          "departmentId": "9",
+          "displayName": "Drawings and Prints"
+        }
+      ],
+      "summary": [
+        {
+          "status": "ok",
+          "source": "met",
+          "language": "en",
+          "fetched": "2026-01-02T03:04:05Z"
+        }
+      ]
+    }
+  },
+  {
+    "connector": "met",
+    "operation": "departments",
+    "caller": "widget",
+    "input": {},
+    "expect": "deny"
+  },
+  {
+    "connector": "met",
+    "operation": "departments",
+    "caller": "automation",
+    "input": {},
+    "expect": "deny"
+  },
+  {
+    "connector": "met",
+    "operation": "departments",
+    "caller": "agent",
+    "input": {},
+    "expect": "deny"
+  },
+  {
+    "connector": "met",
+    "operation": "departments",
+    "caller": "view",
+    "input": {},
+    "expect": "accept",
+    "output": {
+      "status": "offline",
+      "source": "met",
+      "language": "en",
+      "fetched": "2026-01-02T03:04:05Z",
+      "items": [],
+      "summary": [
+        {
+          "status": "offline",
+          "source": "met",
+          "language": "en",
+          "fetched": "2026-01-02T03:04:05Z"
+        }
+      ]
+    }
+  },
+  {
+    "connector": "met",
+    "operation": "departments",
+    "caller": "view",
+    "input": {},
+    "expect": "accept",
+    "output": {
+      "status": "timeout",
+      "source": "met",
+      "language": "en",
+      "fetched": "2026-01-02T03:04:05Z",
+      "items": [],
+      "summary": [
+        {
+          "status": "timeout",
+          "source": "met",
+          "language": "en",
+          "fetched": "2026-01-02T03:04:05Z"
+        }
+      ]
+    }
+  },
+  {
+    "connector": "met",
+    "operation": "departments",
+    "caller": "view",
+    "input": {},
+    "expect": "accept",
+    "output": {
+      "status": "rateLimited",
+      "source": "met",
+      "language": "en",
+      "fetched": "2026-01-02T03:04:05Z",
+      "retryAfter": 5,
+      "items": [],
+      "summary": [
+        {
+          "status": "rateLimited",
+          "source": "met",
+          "language": "en",
+          "fetched": "2026-01-02T03:04:05Z",
+          "retryAfter": 5
+        }
+      ]
+    }
+  },
+  {
+    "connector": "met",
+    "operation": "departments",
+    "caller": "view",
+    "input": {},
+    "expect": "deny",
+    "output": {
+      "status": "ok",
+      "source": "met",
+      "language": "en",
+      "fetched": "2026-01-02T03:04:05Z",
+      "items": [
+        {
+          "departmentId": "9",
+          "displayName": "Drawings and Prints",
+          "primaryImage": "https://example.invalid/image.jpg"
+        }
+      ],
+      "summary": [
+        {
+          "status": "ok",
+          "source": "met",
+          "language": "en",
+          "fetched": "2026-01-02T03:04:05Z"
+        }
+      ]
+    }
+  },
+  {
+    "connector": "met",
+    "operation": "search",
+    "caller": "view",
+    "input": {
+      "departmentId": "9",
+      "query": "Rembrandt",
+      "hasImages": "true",
+      "artistOrCulture": "true",
+      "limit": "3"
+    },
+    "expect": "accept",
+    "output": {
+      "status": "ok",
+      "source": "met",
+      "language": "en",
+      "fetched": "2026-01-02T03:04:05Z",
+      "total": 1,
+      "offset": 0,
+      "refine": false,
+      "items": [
+        {
+          "objectID": "334627"
+        }
+      ],
+      "summary": [
+        {
+          "status": "ok",
+          "source": "met",
+          "language": "en",
+          "fetched": "2026-01-02T03:04:05Z",
+          "total": 1,
+          "offset": 0,
+          "refine": false
+        }
+      ]
+    }
+  },
+  {
+    "connector": "met",
+    "operation": "search",
+    "caller": "widget",
+    "input": {
+      "departmentId": "9",
+      "query": "Rembrandt",
+      "hasImages": "true",
+      "artistOrCulture": "true",
+      "limit": "3"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "met",
+    "operation": "search",
+    "caller": "automation",
+    "input": {
+      "departmentId": "9",
+      "query": "Rembrandt",
+      "hasImages": "true",
+      "artistOrCulture": "true",
+      "limit": "3"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "met",
+    "operation": "search",
+    "caller": "agent",
+    "input": {
+      "departmentId": "9",
+      "query": "Rembrandt",
+      "hasImages": "true",
+      "artistOrCulture": "true",
+      "limit": "3"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "met",
+    "operation": "search",
+    "caller": "view",
+    "input": {
+      "departmentId": "9",
+      "query": "Rembrandt",
+      "hasImages": "true",
+      "artistOrCulture": "true",
+      "limit": "3"
+    },
+    "expect": "accept",
+    "output": {
+      "status": "offline",
+      "source": "met",
+      "language": "en",
+      "fetched": "2026-01-02T03:04:05Z",
+      "items": [],
+      "summary": [
+        {
+          "status": "offline",
+          "source": "met",
+          "language": "en",
+          "fetched": "2026-01-02T03:04:05Z"
+        }
+      ]
+    }
+  },
+  {
+    "connector": "met",
+    "operation": "search",
+    "caller": "view",
+    "input": {
+      "departmentId": "9",
+      "query": "Rembrandt",
+      "hasImages": "true",
+      "artistOrCulture": "true",
+      "limit": "3"
+    },
+    "expect": "accept",
+    "output": {
+      "status": "timeout",
+      "source": "met",
+      "language": "en",
+      "fetched": "2026-01-02T03:04:05Z",
+      "items": [],
+      "summary": [
+        {
+          "status": "timeout",
+          "source": "met",
+          "language": "en",
+          "fetched": "2026-01-02T03:04:05Z"
+        }
+      ]
+    }
+  },
+  {
+    "connector": "met",
+    "operation": "search",
+    "caller": "view",
+    "input": {
+      "departmentId": "9",
+      "query": "Rembrandt",
+      "hasImages": "true",
+      "artistOrCulture": "true",
+      "limit": "3"
+    },
+    "expect": "accept",
+    "output": {
+      "status": "rateLimited",
+      "source": "met",
+      "language": "en",
+      "fetched": "2026-01-02T03:04:05Z",
+      "retryAfter": 5,
+      "items": [],
+      "summary": [
+        {
+          "status": "rateLimited",
+          "source": "met",
+          "language": "en",
+          "fetched": "2026-01-02T03:04:05Z",
+          "retryAfter": 5
+        }
+      ]
+    }
+  },
+  {
+    "connector": "met",
+    "operation": "search",
+    "caller": "view",
+    "input": {
+      "departmentId": "9",
+      "query": "Rembrandt",
+      "hasImages": "true",
+      "artistOrCulture": "true",
+      "limit": "3"
+    },
+    "expect": "deny",
+    "output": {
+      "status": "ok",
+      "source": "met",
+      "language": "en",
+      "fetched": "2026-01-02T03:04:05Z",
+      "total": 1,
+      "offset": 0,
+      "refine": false,
+      "items": [
+        {
+          "objectID": "334627",
+          "primaryImage": "https://example.invalid/image.jpg"
+        }
+      ],
+      "summary": [
+        {
+          "status": "ok",
+          "source": "met",
+          "language": "en",
+          "fetched": "2026-01-02T03:04:05Z",
+          "total": 1,
+          "offset": 0,
+          "refine": false
+        }
+      ]
+    }
+  },
+  {
+    "connector": "met",
+    "operation": "search",
+    "caller": "view",
+    "input": {
+      "departmentId": "9",
+      "query": "Rembrandt",
+      "hasImages": "true",
+      "artistOrCulture": "true",
+      "limit": "3"
+    },
+    "expect": "accept",
+    "output": {
+      "status": "empty",
+      "source": "met",
+      "language": "en",
+      "fetched": "2026-01-02T03:04:05Z",
+      "total": 0,
+      "offset": 0,
+      "refine": false,
+      "items": [],
+      "summary": [
+        {
+          "status": "empty",
+          "source": "met",
+          "language": "en",
+          "fetched": "2026-01-02T03:04:05Z",
+          "total": 0,
+          "offset": 0,
+          "refine": false
+        }
+      ]
+    }
+  },
+  {
+    "connector": "met",
+    "operation": "search",
+    "caller": "view",
+    "input": {
+      "medium": "Etching",
+      "dateBegin": "1600",
+      "dateEnd": "1700"
+    },
+    "expect": "accept",
+    "output": {
+      "status": "ok",
+      "source": "met",
+      "language": "en",
+      "fetched": "2026-01-02T03:04:05Z",
+      "total": 1,
+      "offset": 0,
+      "refine": false,
+      "items": [
+        {
+          "objectID": "334627"
+        }
+      ],
+      "summary": [
+        {
+          "status": "ok",
+          "source": "met",
+          "language": "en",
+          "fetched": "2026-01-02T03:04:05Z",
+          "total": 1,
+          "offset": 0,
+          "refine": false
+        }
+      ]
+    }
+  },
+  {
+    "connector": "met",
+    "operation": "search",
+    "caller": "widget",
+    "input": {
+      "medium": "Etching",
+      "dateBegin": "1600",
+      "dateEnd": "1700"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "met",
+    "operation": "search",
+    "caller": "automation",
+    "input": {
+      "medium": "Etching",
+      "dateBegin": "1600",
+      "dateEnd": "1700"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "met",
+    "operation": "search",
+    "caller": "agent",
+    "input": {
+      "medium": "Etching",
+      "dateBegin": "1600",
+      "dateEnd": "1700"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "met",
+    "operation": "search",
+    "caller": "view",
+    "input": {
+      "medium": "Etching",
+      "dateBegin": "1600",
+      "dateEnd": "1700"
+    },
+    "expect": "accept",
+    "output": {
+      "status": "offline",
+      "source": "met",
+      "language": "en",
+      "fetched": "2026-01-02T03:04:05Z",
+      "items": [],
+      "summary": [
+        {
+          "status": "offline",
+          "source": "met",
+          "language": "en",
+          "fetched": "2026-01-02T03:04:05Z"
+        }
+      ]
+    }
+  },
+  {
+    "connector": "met",
+    "operation": "search",
+    "caller": "view",
+    "input": {
+      "medium": "Etching",
+      "dateBegin": "1600",
+      "dateEnd": "1700"
+    },
+    "expect": "accept",
+    "output": {
+      "status": "timeout",
+      "source": "met",
+      "language": "en",
+      "fetched": "2026-01-02T03:04:05Z",
+      "items": [],
+      "summary": [
+        {
+          "status": "timeout",
+          "source": "met",
+          "language": "en",
+          "fetched": "2026-01-02T03:04:05Z"
+        }
+      ]
+    }
+  },
+  {
+    "connector": "met",
+    "operation": "search",
+    "caller": "view",
+    "input": {
+      "medium": "Etching",
+      "dateBegin": "1600",
+      "dateEnd": "1700"
+    },
+    "expect": "accept",
+    "output": {
+      "status": "rateLimited",
+      "source": "met",
+      "language": "en",
+      "fetched": "2026-01-02T03:04:05Z",
+      "retryAfter": 5,
+      "items": [],
+      "summary": [
+        {
+          "status": "rateLimited",
+          "source": "met",
+          "language": "en",
+          "fetched": "2026-01-02T03:04:05Z",
+          "retryAfter": 5
+        }
+      ]
+    }
+  },
+  {
+    "connector": "met",
+    "operation": "search",
+    "caller": "view",
+    "input": {
+      "medium": "Etching",
+      "dateBegin": "1600",
+      "dateEnd": "1700"
+    },
+    "expect": "deny",
+    "output": {
+      "status": "ok",
+      "source": "met",
+      "language": "en",
+      "fetched": "2026-01-02T03:04:05Z",
+      "total": 1,
+      "offset": 0,
+      "refine": false,
+      "items": [
+        {
+          "objectID": "334627",
+          "primaryImage": "https://example.invalid/image.jpg"
+        }
+      ],
+      "summary": [
+        {
+          "status": "ok",
+          "source": "met",
+          "language": "en",
+          "fetched": "2026-01-02T03:04:05Z",
+          "total": 1,
+          "offset": 0,
+          "refine": false
+        }
+      ]
+    }
+  },
+  {
+    "connector": "met",
+    "operation": "search",
+    "caller": "view",
+    "input": {
+      "medium": "Etching",
+      "dateBegin": "1600",
+      "dateEnd": "1700"
+    },
+    "expect": "accept",
+    "output": {
+      "status": "empty",
+      "source": "met",
+      "language": "en",
+      "fetched": "2026-01-02T03:04:05Z",
+      "total": 0,
+      "offset": 0,
+      "refine": false,
+      "items": [],
+      "summary": [
+        {
+          "status": "empty",
+          "source": "met",
+          "language": "en",
+          "fetched": "2026-01-02T03:04:05Z",
+          "total": 0,
+          "offset": 0,
+          "refine": false
+        }
+      ]
+    }
+  },
+  {
+    "connector": "met",
+    "operation": "searchagent",
+    "caller": "agent",
+    "input": {
+      "query": "Rembrandt"
+    },
+    "expect": "accept",
+    "output": {
+      "status": "ok",
+      "source": "met",
+      "language": "en",
+      "fetched": "2026-01-02T03:04:05Z",
+      "total": 1,
+      "offset": 0,
+      "refine": false,
+      "items": [
+        {
+          "objectID": "334627"
+        }
+      ]
+    }
+  },
+  {
+    "connector": "met",
+    "operation": "searchagent",
+    "caller": "widget",
+    "input": {
+      "query": "Rembrandt"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "met",
+    "operation": "searchagent",
+    "caller": "automation",
+    "input": {
+      "query": "Rembrandt"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "met",
+    "operation": "searchagent",
+    "caller": "view",
+    "input": {
+      "query": "Rembrandt"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "met",
+    "operation": "searchagent",
+    "caller": "agent",
+    "input": {
+      "query": "Rembrandt"
+    },
+    "expect": "accept",
+    "output": {
+      "status": "offline",
+      "source": "met",
+      "language": "en",
+      "fetched": "2026-01-02T03:04:05Z",
+      "items": []
+    }
+  },
+  {
+    "connector": "met",
+    "operation": "searchagent",
+    "caller": "agent",
+    "input": {
+      "query": "Rembrandt"
+    },
+    "expect": "accept",
+    "output": {
+      "status": "timeout",
+      "source": "met",
+      "language": "en",
+      "fetched": "2026-01-02T03:04:05Z",
+      "items": []
+    }
+  },
+  {
+    "connector": "met",
+    "operation": "searchagent",
+    "caller": "agent",
+    "input": {
+      "query": "Rembrandt"
+    },
+    "expect": "accept",
+    "output": {
+      "status": "rateLimited",
+      "source": "met",
+      "language": "en",
+      "fetched": "2026-01-02T03:04:05Z",
+      "retryAfter": 5,
+      "items": []
+    }
+  },
+  {
+    "connector": "met",
+    "operation": "searchagent",
+    "caller": "agent",
+    "input": {
+      "query": "Rembrandt"
+    },
+    "expect": "deny",
+    "output": {
+      "status": "ok",
+      "source": "met",
+      "language": "en",
+      "fetched": "2026-01-02T03:04:05Z",
+      "total": 1,
+      "offset": 0,
+      "refine": false,
+      "items": [
+        {
+          "objectID": "334627",
+          "primaryImage": "https://example.invalid/image.jpg"
+        }
+      ]
+    }
+  },
+  {
+    "connector": "met",
+    "operation": "searchagent",
+    "caller": "agent",
+    "input": {
+      "query": "Rembrandt"
+    },
+    "expect": "accept",
+    "output": {
+      "status": "empty",
+      "source": "met",
+      "language": "en",
+      "fetched": "2026-01-02T03:04:05Z",
+      "total": 0,
+      "offset": 0,
+      "refine": false,
+      "items": []
+    }
+  },
+  {
+    "connector": "met",
+    "operation": "object",
+    "caller": "view",
+    "input": {
+      "objectID": "334627"
+    },
+    "expect": "accept",
+    "output": {
+      "status": "ok",
+      "source": "met",
+      "language": "en",
+      "fetched": "2026-01-02T03:04:05Z",
+      "items": [
+        {
+          "objectID": "334627",
+          "accessionNumber": "EX.1",
+          "title": "Example print",
+          "artistDisplayName": "Example maker",
+          "objectDate": "ca. 1630–40",
+          "medium": "Etching",
+          "creditLine": "Example gift",
+          "metadataDate": "2026-01-01T12:00:00Z",
+          "objectURL": "https://www.metmuseum.org/art/collection/search/334627",
+          "openImage": true,
+          "citation": "Example print · The Metropolitan Museum of Art · Example gift · https://www.metmuseum.org/art/collection/search/334627 · Open Access image (CC0) at capture",
+          "department": "Drawings and Prints",
+          "culture": "",
+          "dimensions": "10 × 20 cm",
+          "rightsAndReproduction": ""
+        }
+      ],
+      "summary": [
+        {
+          "status": "ok",
+          "source": "met",
+          "language": "en",
+          "fetched": "2026-01-02T03:04:05Z"
+        }
+      ],
+      "favoriteTitle": "Example print",
+      "favoriteID": "334627",
+      "favoriteRevision": "2026-01-01T12:00:00Z",
+      "favoriteURL": "https://www.metmuseum.org/art/collection/search/334627",
+      "favoriteCitation": "Example print · The Metropolitan Museum of Art · Example gift · https://www.metmuseum.org/art/collection/search/334627 · Open Access image (CC0) at capture"
+    }
+  },
+  {
+    "connector": "met",
+    "operation": "object",
+    "caller": "widget",
+    "input": {
+      "objectID": "334627"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "met",
+    "operation": "object",
+    "caller": "automation",
+    "input": {
+      "objectID": "334627"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "met",
+    "operation": "object",
+    "caller": "agent",
+    "input": {
+      "objectID": "334627"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "met",
+    "operation": "object",
+    "caller": "view",
+    "input": {
+      "objectID": "334627"
+    },
+    "expect": "accept",
+    "output": {
+      "status": "offline",
+      "source": "met",
+      "language": "en",
+      "fetched": "2026-01-02T03:04:05Z",
+      "items": [],
+      "summary": [
+        {
+          "status": "offline",
+          "source": "met",
+          "language": "en",
+          "fetched": "2026-01-02T03:04:05Z"
+        }
+      ]
+    }
+  },
+  {
+    "connector": "met",
+    "operation": "object",
+    "caller": "view",
+    "input": {
+      "objectID": "334627"
+    },
+    "expect": "accept",
+    "output": {
+      "status": "timeout",
+      "source": "met",
+      "language": "en",
+      "fetched": "2026-01-02T03:04:05Z",
+      "items": [],
+      "summary": [
+        {
+          "status": "timeout",
+          "source": "met",
+          "language": "en",
+          "fetched": "2026-01-02T03:04:05Z"
+        }
+      ]
+    }
+  },
+  {
+    "connector": "met",
+    "operation": "object",
+    "caller": "view",
+    "input": {
+      "objectID": "334627"
+    },
+    "expect": "accept",
+    "output": {
+      "status": "rateLimited",
+      "source": "met",
+      "language": "en",
+      "fetched": "2026-01-02T03:04:05Z",
+      "retryAfter": 5,
+      "items": [],
+      "summary": [
+        {
+          "status": "rateLimited",
+          "source": "met",
+          "language": "en",
+          "fetched": "2026-01-02T03:04:05Z",
+          "retryAfter": 5
+        }
+      ]
+    }
+  },
+  {
+    "connector": "met",
+    "operation": "object",
+    "caller": "view",
+    "input": {
+      "objectID": "334627"
+    },
+    "expect": "deny",
+    "output": {
+      "status": "ok",
+      "source": "met",
+      "language": "en",
+      "fetched": "2026-01-02T03:04:05Z",
+      "items": [
+        {
+          "objectID": "334627",
+          "accessionNumber": "EX.1",
+          "title": "Example print",
+          "artistDisplayName": "Example maker",
+          "objectDate": "ca. 1630–40",
+          "medium": "Etching",
+          "creditLine": "Example gift",
+          "metadataDate": "2026-01-01T12:00:00Z",
+          "objectURL": "https://www.metmuseum.org/art/collection/search/334627",
+          "openImage": true,
+          "citation": "Example print · The Metropolitan Museum of Art · Example gift · https://www.metmuseum.org/art/collection/search/334627 · Open Access image (CC0) at capture",
+          "department": "Drawings and Prints",
+          "culture": "",
+          "dimensions": "10 × 20 cm",
+          "rightsAndReproduction": "",
+          "primaryImage": "https://example.invalid/image.jpg"
+        }
+      ],
+      "summary": [
+        {
+          "status": "ok",
+          "source": "met",
+          "language": "en",
+          "fetched": "2026-01-02T03:04:05Z"
+        }
+      ],
+      "favoriteTitle": "Example print",
+      "favoriteID": "334627",
+      "favoriteRevision": "2026-01-01T12:00:00Z",
+      "favoriteURL": "https://www.metmuseum.org/art/collection/search/334627",
+      "favoriteCitation": "Example print · The Metropolitan Museum of Art · Example gift · https://www.metmuseum.org/art/collection/search/334627 · Open Access image (CC0) at capture"
+    }
+  },
+  {
+    "connector": "met",
+    "operation": "object",
+    "caller": "view",
+    "input": {
+      "objectID": "334627"
+    },
+    "expect": "accept",
+    "output": {
+      "status": "missing",
+      "source": "met",
+      "language": "en",
+      "fetched": "2026-01-02T03:04:05Z",
+      "items": [],
+      "summary": [
+        {
+          "status": "missing",
+          "source": "met",
+          "language": "en",
+          "fetched": "2026-01-02T03:04:05Z"
+        }
+      ]
+    }
+  },
+  {
+    "connector": "met",
+    "operation": "object",
+    "caller": "view",
+    "input": {
+      "objectID": "334627"
+    },
+    "expect": "accept",
+    "output": {
+      "status": "partial",
+      "source": "met",
+      "language": "en",
+      "fetched": "2026-01-02T03:04:05Z",
+      "items": [
+        {
+          "objectID": "334627",
+          "accessionNumber": "EX.1",
+          "title": "Example print",
+          "artistDisplayName": "Example maker",
+          "objectDate": "ca. 1630–40",
+          "medium": "Etching",
+          "creditLine": "Example gift",
+          "metadataDate": "",
+          "objectURL": "https://www.metmuseum.org/art/collection/search/334627",
+          "openImage": false,
+          "citation": "Metadata only · The Metropolitan Museum of Art · Example gift · https://www.metmuseum.org/art/collection/search/334627",
+          "department": "Drawings and Prints",
+          "culture": "",
+          "dimensions": "10 × 20 cm",
+          "rightsAndReproduction": ""
+        }
+      ],
+      "summary": [
+        {
+          "status": "partial",
+          "source": "met",
+          "language": "en",
+          "fetched": "2026-01-02T03:04:05Z"
+        }
+      ]
+    }
+  },
+  {
+    "connector": "met",
+    "operation": "object",
+    "caller": "view",
+    "input": {
+      "objectID": "334627"
+    },
+    "expect": "deny",
+    "output": {
+      "status": "ok",
+      "source": "met",
+      "language": "en",
+      "fetched": "2026-01-02T03:04:05Z",
+      "items": [
+        {
+          "objectID": "334627",
+          "accessionNumber": "EX.1",
+          "title": "Example print",
+          "artistDisplayName": "Example maker",
+          "objectDate": "ca. 1630–40",
+          "medium": "Etching",
+          "creditLine": "Example gift",
+          "metadataDate": "2026-01-01T12:00:00Z",
+          "objectURL": "https://www.metmuseum.org/art/collection/search/334627",
+          "openImage": true,
+          "citation": "Example print · The Metropolitan Museum of Art · Example gift · https://www.metmuseum.org/art/collection/search/334627 · Open Access image (CC0) at capture",
+          "department": "Drawings and Prints",
+          "culture": "",
+          "dimensions": "10 × 20 cm",
+          "rightsAndReproduction": ""
+        },
+        {
+          "objectID": "334627",
+          "accessionNumber": "EX.1",
+          "title": "Example print",
+          "artistDisplayName": "Example maker",
+          "objectDate": "ca. 1630–40",
+          "medium": "Etching",
+          "creditLine": "Example gift",
+          "metadataDate": "2026-01-01T12:00:00Z",
+          "objectURL": "https://www.metmuseum.org/art/collection/search/334627",
+          "openImage": true,
+          "citation": "Example print · The Metropolitan Museum of Art · Example gift · https://www.metmuseum.org/art/collection/search/334627 · Open Access image (CC0) at capture",
+          "department": "Drawings and Prints",
+          "culture": "",
+          "dimensions": "10 × 20 cm",
+          "rightsAndReproduction": ""
+        }
+      ],
+      "summary": [
+        {
+          "status": "ok",
+          "source": "met",
+          "language": "en",
+          "fetched": "2026-01-02T03:04:05Z"
+        }
+      ],
+      "favoriteTitle": "Example print",
+      "favoriteID": "334627",
+      "favoriteRevision": "2026-01-01T12:00:00Z",
+      "favoriteURL": "https://www.metmuseum.org/art/collection/search/334627",
+      "favoriteCitation": "Example print · The Metropolitan Museum of Art · Example gift · https://www.metmuseum.org/art/collection/search/334627 · Open Access image (CC0) at capture"
+    }
+  },
+  {
+    "connector": "met",
+    "operation": "objectagent",
+    "caller": "agent",
+    "input": {
+      "objectID": "334627"
+    },
+    "expect": "accept",
+    "output": {
+      "status": "ok",
+      "source": "met",
+      "language": "en",
+      "fetched": "2026-01-02T03:04:05Z",
+      "items": [
+        {
+          "objectID": "334627",
+          "accessionNumber": "EX.1",
+          "title": "Example print",
+          "artistDisplayName": "Example maker",
+          "objectDate": "ca. 1630–40",
+          "medium": "Etching",
+          "creditLine": "Example gift",
+          "metadataDate": "2026-01-01T12:00:00Z",
+          "objectURL": "https://www.metmuseum.org/art/collection/search/334627",
+          "openImage": true,
+          "citation": "Example print · The Metropolitan Museum of Art · Example gift · https://www.metmuseum.org/art/collection/search/334627 · Open Access image (CC0) at capture"
+        }
+      ]
+    }
+  },
+  {
+    "connector": "met",
+    "operation": "objectagent",
+    "caller": "widget",
+    "input": {
+      "objectID": "334627"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "met",
+    "operation": "objectagent",
+    "caller": "automation",
+    "input": {
+      "objectID": "334627"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "met",
+    "operation": "objectagent",
+    "caller": "view",
+    "input": {
+      "objectID": "334627"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "met",
+    "operation": "objectagent",
+    "caller": "agent",
+    "input": {
+      "objectID": "334627"
+    },
+    "expect": "accept",
+    "output": {
+      "status": "offline",
+      "source": "met",
+      "language": "en",
+      "fetched": "2026-01-02T03:04:05Z",
+      "items": []
+    }
+  },
+  {
+    "connector": "met",
+    "operation": "objectagent",
+    "caller": "agent",
+    "input": {
+      "objectID": "334627"
+    },
+    "expect": "accept",
+    "output": {
+      "status": "timeout",
+      "source": "met",
+      "language": "en",
+      "fetched": "2026-01-02T03:04:05Z",
+      "items": []
+    }
+  },
+  {
+    "connector": "met",
+    "operation": "objectagent",
+    "caller": "agent",
+    "input": {
+      "objectID": "334627"
+    },
+    "expect": "accept",
+    "output": {
+      "status": "rateLimited",
+      "source": "met",
+      "language": "en",
+      "fetched": "2026-01-02T03:04:05Z",
+      "retryAfter": 5,
+      "items": []
+    }
+  },
+  {
+    "connector": "met",
+    "operation": "objectagent",
+    "caller": "agent",
+    "input": {
+      "objectID": "334627"
+    },
+    "expect": "deny",
+    "output": {
+      "status": "ok",
+      "source": "met",
+      "language": "en",
+      "fetched": "2026-01-02T03:04:05Z",
+      "items": [
+        {
+          "objectID": "334627",
+          "accessionNumber": "EX.1",
+          "title": "Example print",
+          "artistDisplayName": "Example maker",
+          "objectDate": "ca. 1630–40",
+          "medium": "Etching",
+          "creditLine": "Example gift",
+          "metadataDate": "2026-01-01T12:00:00Z",
+          "objectURL": "https://www.metmuseum.org/art/collection/search/334627",
+          "openImage": true,
+          "citation": "Example print · The Metropolitan Museum of Art · Example gift · https://www.metmuseum.org/art/collection/search/334627 · Open Access image (CC0) at capture",
+          "primaryImage": "https://example.invalid/image.jpg"
+        }
+      ]
+    }
+  },
+  {
+    "connector": "met",
+    "operation": "objectagent",
+    "caller": "agent",
+    "input": {
+      "objectID": "334627"
+    },
+    "expect": "deny",
+    "output": {
+      "status": "ok",
+      "source": "met",
+      "language": "en",
+      "fetched": "2026-01-02T03:04:05Z",
+      "items": [
+        {
+          "objectID": "334627",
+          "accessionNumber": "EX.1",
+          "title": "Example print",
+          "artistDisplayName": "Example maker",
+          "objectDate": "ca. 1630–40",
+          "medium": "Etching",
+          "creditLine": "Example gift",
+          "metadataDate": "2026-01-01T12:00:00Z",
+          "objectURL": "https://www.metmuseum.org/art/collection/search/334627",
+          "openImage": true,
+          "citation": "Example print · The Metropolitan Museum of Art · Example gift · https://www.metmuseum.org/art/collection/search/334627 · Open Access image (CC0) at capture",
+          "rightsAndReproduction": "copyright"
+        }
+      ]
+    }
+  },
+  {
+    "connector": "met",
+    "operation": "objectagent",
+    "caller": "agent",
+    "input": {
+      "objectID": "334627"
+    },
+    "expect": "deny",
+    "output": {
+      "status": "ok",
+      "source": "met",
+      "language": "en",
+      "fetched": "2026-01-02T03:04:05Z",
+      "items": [
+        {
+          "objectID": "334627",
+          "accessionNumber": "EX.1",
+          "title": "Example print",
+          "artistDisplayName": "Example maker",
+          "objectDate": "ca. 1630–40",
+          "medium": "Etching",
+          "creditLine": "Example gift",
+          "metadataDate": "2026-01-01T12:00:00Z",
+          "objectURL": "https://www.metmuseum.org/art/collection/search/334627",
+          "openImage": true,
+          "citation": "Example print · The Metropolitan Museum of Art · Example gift · https://www.metmuseum.org/art/collection/search/334627 · Open Access image (CC0) at capture"
+        }
+      ],
+      "favoriteID": "334627"
+    }
+  },
+  {
+    "connector": "met",
+    "operation": "objectagent",
+    "caller": "agent",
+    "input": {
+      "objectID": "334627"
+    },
+    "expect": "accept",
+    "output": {
+      "status": "missing",
+      "source": "met",
+      "language": "en",
+      "fetched": "2026-01-02T03:04:05Z",
+      "items": []
+    }
+  },
+  {
+    "connector": "met",
+    "operation": "objectagent",
+    "caller": "agent",
+    "input": {
+      "objectID": "334627"
+    },
+    "expect": "accept",
+    "output": {
+      "status": "partial",
+      "source": "met",
+      "language": "en",
+      "fetched": "2026-01-02T03:04:05Z",
+      "items": [
+        {
+          "objectID": "334627",
+          "accessionNumber": "EX.1",
+          "title": "Example print",
+          "artistDisplayName": "Example maker",
+          "objectDate": "ca. 1630–40",
+          "medium": "Etching",
+          "creditLine": "Example gift",
+          "metadataDate": "",
+          "objectURL": "https://www.metmuseum.org/art/collection/search/334627",
+          "openImage": false,
+          "citation": "Metadata only · The Metropolitan Museum of Art · Example gift · https://www.metmuseum.org/art/collection/search/334627"
+        }
+      ]
+    }
+  },
+  {
+    "connector": "met",
+    "operation": "objectagent",
+    "caller": "agent",
+    "input": {
+      "objectID": "334627"
+    },
+    "expect": "deny",
+    "output": {
+      "status": "ok",
+      "source": "met",
+      "language": "en",
+      "fetched": "2026-01-02T03:04:05Z",
+      "items": [
+        {
+          "objectID": "334627",
+          "accessionNumber": "EX.1",
+          "title": "Example print",
+          "artistDisplayName": "Example maker",
+          "objectDate": "ca. 1630–40",
+          "medium": "Etching",
+          "creditLine": "Example gift",
+          "metadataDate": "2026-01-01T12:00:00Z",
+          "objectURL": "https://www.metmuseum.org/art/collection/search/334627",
+          "openImage": true,
+          "citation": "Example print · The Metropolitan Museum of Art · Example gift · https://www.metmuseum.org/art/collection/search/334627 · Open Access image (CC0) at capture"
+        },
+        {
+          "objectID": "334627",
+          "accessionNumber": "EX.1",
+          "title": "Example print",
+          "artistDisplayName": "Example maker",
+          "objectDate": "ca. 1630–40",
+          "medium": "Etching",
+          "creditLine": "Example gift",
+          "metadataDate": "2026-01-01T12:00:00Z",
+          "objectURL": "https://www.metmuseum.org/art/collection/search/334627",
+          "openImage": true,
+          "citation": "Example print · The Metropolitan Museum of Art · Example gift · https://www.metmuseum.org/art/collection/search/334627 · Open Access image (CC0) at capture"
+        }
+      ]
+    }
+  },
+  {
+    "connector": "met",
+    "operation": "search",
+    "caller": "view",
+    "input": {
+      "query": "cat",
+      "offset": "1"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "met",
+    "operation": "search",
+    "caller": "view",
+    "input": {
+      "artistOrCulture": "yes"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "met",
+    "operation": "searchagent",
+    "caller": "agent",
+    "input": {
+      "query": "cat",
+      "url": "https://example.invalid"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "met",
+    "operation": "object",
+    "caller": "view",
+    "input": {
+      "objectID": 334627
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "met",
+    "operation": "objectagent",
+    "caller": "agent",
+    "input": {
+      "objectID": ""
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "met",
+    "operation": "departments",
+    "caller": "view",
+    "input": {
+      "headers": {}
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "met",
+    "operation": "objectagent",
+    "caller": "view",
+    "input": {
+      "objectID": "1"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "met",
+    "operation": "search",
+    "caller": "view",
+    "input": {
+      "departmentId": "9",
+      "query": "Rembrandt",
+      "hasImages": "true",
+      "artistOrCulture": "true",
+      "limit": "3"
+    },
+    "expect": "accept",
+    "output": {
+      "status": "ok",
+      "source": "met",
+      "language": "en",
+      "fetched": "2026-01-02T03:04:05Z",
+      "total": 5,
+      "offset": 0,
+      "refine": false,
+      "next": "9d758055-0f17-42df-8a17-b79c55b3472b",
+      "items": [
+        {
+          "objectID": "1"
+        },
+        {
+          "objectID": "2"
+        },
+        {
+          "objectID": "3"
+        }
+      ],
+      "summary": [
+        {
+          "status": "ok",
+          "source": "met",
+          "language": "en",
+          "fetched": "2026-01-02T03:04:05Z",
+          "total": 5,
+          "offset": 0,
+          "refine": false,
+          "next": "9d758055-0f17-42df-8a17-b79c55b3472b"
+        }
+      ]
+    }
+  },
+  {
+    "connector": "met",
+    "operation": "search",
+    "caller": "view",
+    "input": {
+      "departmentId": "9",
+      "query": "Rembrandt",
+      "hasImages": "true",
+      "artistOrCulture": "true",
+      "limit": "3",
+      "cursor": "9d758055-0f17-42df-8a17-b79c55b3472b"
+    },
+    "expect": "accept",
+    "output": {
+      "status": "ok",
+      "source": "met",
+      "language": "en",
+      "fetched": "2026-01-02T03:04:05Z",
+      "total": 5,
+      "offset": 3,
+      "refine": false,
+      "items": [
+        {
+          "objectID": "4"
+        }
+      ],
+      "summary": [
+        {
+          "status": "ok",
+          "source": "met",
+          "language": "en",
+          "fetched": "2026-01-02T03:04:05Z",
+          "total": 5,
+          "offset": 3,
+          "refine": false
+        }
+      ]
+    }
+  },
+  {
+    "connector": "met",
+    "operation": "search",
+    "caller": "view",
+    "input": {
+      "departmentId": "9",
+      "query": "Rembrandt",
+      "hasImages": "true",
+      "artistOrCulture": "true",
+      "limit": "3"
+    },
+    "expect": "accept",
+    "output": {
+      "status": "refine",
+      "source": "met",
+      "language": "en",
+      "fetched": "2026-01-02T03:04:05Z",
+      "total": 10001,
+      "offset": 9999,
+      "refine": true,
+      "items": [],
+      "summary": [
+        {
+          "status": "refine",
+          "source": "met",
+          "language": "en",
+          "fetched": "2026-01-02T03:04:05Z",
+          "total": 10001,
+          "offset": 9999,
+          "refine": true
+        }
+      ]
+    }
+  }
+]

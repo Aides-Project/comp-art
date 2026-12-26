@@ -1,16 +1,26 @@
 {
   "schemaVersion": 1,
   "id": "art",
-  "name": "art",
+  "name": "Art",
   "version": "1.0.0",
-  "minAidesVersion": "0.5.0",
+  "minAidesVersion": "0.8.3",
   "description": "Browse artworks and check image rights in The Met collection.",
   "license": "MIT",
-  "skills": [
+  "keywords": [
+    "The Met",
+    "museum",
+    "print",
+    "citation",
+    "大都会艺术博物馆",
+    "馆藏",
+    "图注",
+    "版画"
+  ],
+  "connectors": [
     {
-      "id": "example",
-      "name": "Edit prose",
-      "entry": "skills/example/SKILL.md"
+      "id": "met",
+      "name": "The Metropolitan Museum of Art",
+      "entry": "connector/met.json"
     }
   ]
 }
