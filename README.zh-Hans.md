@@ -42,7 +42,7 @@ Aides 向馆方发送获准的查询、筛选条件或编号及宿主请求标�
 
 ## 开发 {#development}
 
-使用 Node.js 24.12 或更高版本。将 AIDES_COMPONENT_CLI 设为[工作流固定版本](https://github.com/Aides-Project/components/tree/fb38dca1f923a86fb6eb452a2a873de701b58a26)的 cli/index.mts 绝对路径。再用支持 serviceGroups 的已审候选工具复验同一组命令。新工具获准公开前保留原有工作流引用。
+使用 Node.js 24.12 或更高版本。将 AIDES_COMPONENT_CLI 设为[固定版本工具](https://github.com/Aides-Project/components/tree/62a415fbe88026cf3556d43ffaf778fe7aac7020)中 cli/index.mts 的绝对路径，CLI 和 SDK 使用同一版本。按[英文开发步骤](README.md#development)执行检查。安装前确认 `inspect` 的 hostRequirements 包含 service v1、ecosystemServices v2 和 serviceGroups v1。
 
 ~~~sh
 node "$AIDES_COMPONENT_CLI" inspect
@@ -56,7 +56,7 @@ node "$AIDES_COMPONENT_CLI" package component dist
 node "$AIDES_COMPONENT_CLI" verify dist/art-1.0.0.zip dist/art-1.0.0.zip.sha256
 ~~~
 
-使用候选工具，把 AIDES_DEBUG_SERVER 设为对应调试版 AidesServer 的绝对路径。以下隔离安装验证会配对一个临时本机客户端，核对两份页面和空数据集，最后移除组件。
+把 AIDES_DEBUG_SERVER 设为对应调试版 AidesServer 的绝对路径。以下隔离安装验证会配对一个临时本机客户端，核对两份页面和空数据集，最后移除组件。
 
 ~~~sh
 node "$AIDES_COMPONENT_CLI" inspect dist/art-1.0.0.zip
