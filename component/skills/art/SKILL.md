@@ -20,7 +20,7 @@ Omit cursor initially. For a separately approved page use only the host's unchan
 
 ### Compare and credit
 
-Use only current, authorized receipts with source met, language en and a fetched time. For detail check that the single objectID matches the selection and objectURL is its museum page. Show only that link. Reject mismatches. Distinguish empty from missing (404), offline, timeout and unavailable. Mark partial coverage and keep unaffected, still authorized evidence. For rateLimited respect retryAfter in seconds, at least five seconds if missing. Never retry automatically.
+Use only current, authorized receipts with source met, language en and a fetched time. Check status before reading items. For detail check that the single objectID matches the selection and objectURL is its museum page. Show only that link. Reject mismatches. Distinguish empty from missing (404), offline, timeout and unavailable. Mark partial coverage and keep unaffected, still authorized evidence. For rateLimited respect retryAfter in seconds, at least five seconds if missing. Never retry automatically.
 
 1. Compare only selected records currently available together for the approved purpose. If one is absent, offer native comparison or invite a separate approved lookup. Keep namesakes separate by objectID and accessionNumber. Preserve title, artistDisplayName, original objectDate wording and medium. Mark translations, approximate dates, missing fields and uncertain order. Infer technique only from explicit medium terms. Never describe the picture. The model receives no image.
 2. For each work give one line based on citation, retaining The Metropolitan Museum of Art, New York, creditLine and objectURL. Include the accession number, metadataDate revision, fetched time and rights at retrieval. Never invent missing credit. Basic metadata is CC0. A hasImages filter proves no image rights. Only an ok detail with openImage true and consistent credit and rights can identify an Open Access image (CC0) at that time. The host checks public domain status, an approved image address and conflicting notices.
@@ -43,7 +43,7 @@ Use only current, authorized receipts with source met, language en and a fetched
 
 ### 比较与图注
 
-只用当前获准且来源 source 为 met、语种 language 为 en、带抓取时间 fetched 的回执。单件详情应只有一条，核对 objectID 与选择一致，objectURL 为该件馆方原页。只展示该链接，错配即弃用。区分无结果 empty、单件缺失 missing（404）、离线 offline、超时 timeout 与服务不可用 unavailable。遇到 partial 标注缺口，保留其他仍获准的依据。遇到 rateLimited 按 retryAfter 所示秒数等待，缺失时至少等五秒。不得自动重试。
+只用当前获准且来源 source 为 met、语种 language 为 en、带抓取时间 fetched 的回执。先核对状态 status 再读取 items。单件详情应只有一条，核对 objectID 与选择一致，objectURL 为该件馆方原页。只展示该链接，错配即弃用。区分无结果 empty、单件缺失 missing（404）、离线 offline、超时 timeout 与服务不可用 unavailable。遇到 partial 标注缺口，保留其他仍获准的依据。遇到 rateLimited 按 retryAfter 所示秒数等待，缺失时至少等五秒。不得自动重试。
 
 1. 只比较当前同时可用且获准用于此目的的选定记录。缺少记录时引导原生比较，或请用户另行批准单件查询。用 objectID 与馆藏登记号 accessionNumber 区分同名作品。保留原题 title、作者 artistDisplayName、原始年代文字 objectDate 与材质 medium。标明译文、约略年代、缺失字段和先后未定的情况。技法只依据 medium 中明确的用词。模型未收到图像，不得描述画面。
 2. 按 citation 逐件给一行图注，保留 The Metropolitan Museum of Art, New York、署名 creditLine 和原页 objectURL。附馆藏登记号、修订时间 metadataDate、抓取时间 fetched 与当时权利。署名缺失不得补造。基本元数据采用 CC0。hasImages 筛选不能证明图像权利。只有详情状态为 ok、openImage 为 true 且署名与权利一致时，才可标注抓取时为开放图像（CC0）。宿主会核查公有领域标记、合规图址与权利声明冲突。
