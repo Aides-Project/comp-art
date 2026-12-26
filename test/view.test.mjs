@@ -92,3 +92,75 @@ test('single-work request and receipt support the native preview and original-pa
   assert.doesNotMatch(JSON.stringify(page), /https?:|primaryImage|metImage|searchagent|objectagent|\$state\.cursor/)
   assert.ok(!controls.some(n => ['image', 'markdown'].includes(n.type) || n.reference || n.documents))
 })
+
+test('page load only reads local favorites and offset never becomes an outbound cursor', () => {
+  assert.equal(page.dataSources.length, 1)
+  const [read] = page.dataSources
+  assert.equal(read.operation, 'saved')
+  assert.equal(read.id, 'saved')
+  for (const savedOffset of [0, 20, 40]) {
+    const state = { ...page.state, savedOffset }
+    assert.deepEqual(resolve(read.input, { state }), {
+      limit: 20, offset: savedOffset, sort: 'fetched', descending: true
+    })
+    assert.ok(!Object.hasOwn(resolve(action('search').input, { state }), 'offset'))
+  }
+  assert.equal(page.state.savedOffset, 0)
+  assert.ok(controls.some(n => n.id === 'savedOffset' && n.integer && n.required))
+  assert.ok(!page.refresh && !page.chat)
+})
+
+test('save consumes a reviewed metadata projection, never image data or a draft field', () => {
+  const data = { saved: { revision: 17 } }
+  const form = { new: { id: '7ef07efc-52d2-4aaf-8723-6f8fb37a0bd0' }, data, state: { objectID: '99' } }
+  const result = {
+    source: 'met', language: 'en', favoriteTitle: '$state.objectID', favoriteID: '71',
+    favoriteRevision: '2025-01-01T00:00:00Z', fetched: '2026-01-01T00:00:00Z',
+    favoriteURL: 'https://www.metmuseum.org/art/collection/search/71',
+    favoriteCitation: 'Synthetic print. At retrieval, metadata only.',
+    items: [{ openImage: false, objectID: '71' }]
+  }
+  const mapping = action('save').input
+  assert.deepEqual(resolve(mapping, { ...form, result }), {
+    revision: 17,
+    records: [{
+      id: form.new.id, source: 'met', language: 'en', title: '$state.objectID', objectID: '71',
+      revision: result.favoriteRevision, fetched: result.fetched,
+      permalink: result.favoriteURL, citation: result.favoriteCitation
+    }]
+  })
+  for (const invalid of [undefined, { ...result, favoriteID: undefined }, { status: 'partial', items: [] }]) {
+    assert.throws(() => resolve(mapping, { ...form, result: invalid }), /Missing \$result/)
+  }
+  assert.throws(() => resolve(mapping, { ...form, data: {}, result }), /Missing \$data.saved.revision/)
+})
+
+test('same-title records keep independent identities and a versioned removal inside the selected row', () => {
+  const table = controls.find(n => n.type === 'table' && n.source === 'saved')
+  assert.ok(table.fields.includes('objectID') && table.fields.includes('citation'))
+  assert.equal(controls.filter(n => n.action === 'remove' && n.type === 'button').length, 1)
+  assert.ok(table.children.some(n => n.type === 'button' && n.action === 'remove'))
+  const data = { saved: { revision: 17 } }
+  const original = { title: 'Print', objectID: '71', id: 'row-a', version: 3 }
+  const second = { ...original, objectID: '72', id: 'row-b', version: 1 }
+  const mapping = action('remove').input
+  assert.deepEqual(resolve(mapping, { data, row: original }), { revision: 17, id: 'row-a', version: 3 })
+  assert.deepEqual(resolve(mapping, { data, row: second }), { revision: 17, id: 'row-b', version: 1 })
+  assert.throws(() => resolve(mapping, { data, row: { id: 'row-b' } }), /Missing \$row.version/)
+  assert.throws(() => resolve(mapping, { row: second, data: {} }), /Missing \$data.saved.revision/)
+  for (const id of ['save', 'remove']) assert.deepEqual(section(id).fields, ['changed', 'revision'])
+})
+
+test('all page copy uses localizable references with distinct labels for static choices', () => {
+  for (const node of [...controls, ...page.actions, ...page.dataSources, page]) {
+    for (const key of ['title', 'text', 'name', 'accessibility', 'emptyState', 'errorState']) {
+      if (node[key]) assert.match(node[key], /^@l10n:(page\.|view\.met\.)/)
+    }
+    if (node.options) {
+      assert.equal(node.options.length, node.optionLabels.length)
+      assert.equal(node.options.length, new Set(node.optionLabels).size)
+      for (const label of node.optionLabels) assert.match(label, /^@l10n:page\./)
+    }
+    for (const field of node.fields ?? []) assert.match(node.columns[field].label, /^@l10n:page\./)
+  }
+})
