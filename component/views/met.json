@@ -1,0 +1,144 @@
+{
+  "presentationVersion": 4,
+  "title": "@l10n:view.met.name",
+  "accessibility": "@l10n:page.access",
+  "emptyState": "@l10n:page.empty",
+  "errorState": "@l10n:page.error",
+  "state": {
+    "query": "", "departmentId": "", "artistOrCulture": "", "medium": "",
+    "dateBegin": "", "dateEnd": "", "hasImages": "", "limit": "100", "objectID": ""
+  },
+  "actions": [
+    {"id": "departments", "operation": "departments", "name": "@l10n:page.departments", "input": {}},
+    {
+      "id": "search", "operation": "search", "name": "@l10n:page.search",
+      "input": {
+        "query": "$state.query", "departmentId": "$state.departmentId",
+        "artistOrCulture": "$state.artistOrCulture", "medium": "$state.medium",
+        "dateBegin": "$state.dateBegin", "dateEnd": "$state.dateEnd",
+        "hasImages": "$state.hasImages", "limit": "$state.limit"
+      }
+    },
+    {
+      "id": "next", "operation": "search", "name": "@l10n:page.next",
+      "input": {
+        "query": "$state.query", "departmentId": "$state.departmentId",
+        "artistOrCulture": "$state.artistOrCulture", "medium": "$state.medium",
+        "dateBegin": "$state.dateBegin", "dateEnd": "$state.dateEnd",
+        "hasImages": "$state.hasImages", "limit": "$state.limit", "cursor": "$result.next"
+      }
+    },
+    {"id": "object", "operation": "object", "name": "@l10n:page.object", "input": {"objectID": "$state.objectID"}}
+  ],
+  "layout": [
+    {"type": "binding", "title": "@l10n:page.source"},
+    {
+      "type": "form", "title": "@l10n:page.find",
+      "children": [
+        {"type": "search", "id": "query", "title": "@l10n:page.query", "action": "search"},
+        {"type": "picker", "id": "artistOrCulture", "title": "@l10n:page.artistOrCulture",
+         "options": ["true"], "optionLabels": ["@l10n:page.byArtist"]},
+        {"type": "row", "children": [
+          {"type": "input", "id": "departmentId", "title": "@l10n:page.departmentId"},
+          {"type": "button", "action": "departments", "title": "@l10n:page.departments"}
+        ]},
+        {"type": "result", "action": "departments", "itemsKey": "summary",
+         "fields": ["status", "retryAfter", "fetched"],
+         "columns": {
+           "status": {"label": "@l10n:page.status"},
+           "retryAfter": {"label": "@l10n:page.retryAfter", "format": "decimal", "scale": 0},
+           "fetched": {"label": "@l10n:page.fetched", "format": "dateTime", "timeZone": "local"}
+         }},
+        {"type": "result", "action": "departments", "itemsKey": "items", "title": "@l10n:page.departmentList",
+         "fields": ["displayName", "departmentId"],
+         "columns": {
+           "displayName": {"label": "@l10n:page.department"},
+           "departmentId": {"label": "@l10n:page.departmentId"}
+         }},
+        {"type": "input", "id": "medium", "title": "@l10n:page.mediumFilter"},
+        {"type": "row", "children": [
+          {"type": "input", "id": "dateBegin", "title": "@l10n:page.dateBegin"},
+          {"type": "input", "id": "dateEnd", "title": "@l10n:page.dateEnd"}
+        ]},
+        {"type": "row", "children": [
+          {"type": "picker", "id": "hasImages", "title": "@l10n:page.hasImages",
+           "options": ["true", "false"], "optionLabels": ["@l10n:page.withImages", "@l10n:page.withoutImages"]},
+          {"type": "input", "id": "limit", "title": "@l10n:page.limit"}
+        ]},
+        {"type": "text", "text": "@l10n:page.filterHelp"},
+        {"type": "row", "children": [
+          {"type": "button", "action": "search", "title": "@l10n:page.search"},
+          {"type": "button", "action": "next", "title": "@l10n:page.next"}
+        ]}
+      ]
+    },
+    {
+      "type": "result", "action": "search", "itemsKey": "summary", "title": "@l10n:page.matches",
+      "fields": ["status", "retryAfter", "total", "offset", "refine", "fetched"],
+      "columns": {
+        "status": {"label": "@l10n:page.status"},
+        "retryAfter": {"label": "@l10n:page.retryAfter", "format": "decimal", "scale": 0},
+        "total": {"label": "@l10n:page.total", "format": "decimal", "scale": 0},
+        "offset": {"label": "@l10n:page.offset", "format": "decimal", "scale": 0},
+        "refine": {"label": "@l10n:page.refine"},
+        "fetched": {"label": "@l10n:page.fetched", "format": "dateTime", "timeZone": "local"}
+      }
+    },
+    {
+      "type": "result", "action": "next", "itemsKey": "summary", "title": "@l10n:page.matches",
+      "fields": ["status", "retryAfter", "total", "offset", "refine", "fetched"],
+      "columns": {
+        "status": {"label": "@l10n:page.status"},
+        "retryAfter": {"label": "@l10n:page.retryAfter", "format": "decimal", "scale": 0},
+        "total": {"label": "@l10n:page.total", "format": "decimal", "scale": 0},
+        "offset": {"label": "@l10n:page.offset", "format": "decimal", "scale": 0},
+        "refine": {"label": "@l10n:page.refine"},
+        "fetched": {"label": "@l10n:page.fetched", "format": "dateTime", "timeZone": "local"}
+      }
+    },
+    {"type": "text", "text": "@l10n:page.pageHelp"},
+    {"type": "result", "action": "search", "itemsKey": "items", "title": "@l10n:page.ids",
+     "fields": ["objectID"], "columns": {"objectID": {"label": "@l10n:page.objectID"}}},
+    {"type": "result", "action": "next", "itemsKey": "items", "title": "@l10n:page.ids",
+     "fields": ["objectID"], "columns": {"objectID": {"label": "@l10n:page.objectID"}}},
+    {
+      "type": "form", "title": "@l10n:page.details",
+      "children": [
+        {"type": "input", "id": "objectID", "required": true, "action": "object", "title": "@l10n:page.objectID"},
+        {"type": "button", "action": "object", "title": "@l10n:page.object"}
+      ]
+    },
+    {"type": "result", "action": "object", "itemsKey": "summary",
+     "fields": ["status", "retryAfter", "fetched", "language"],
+     "columns": {
+       "status": {"label": "@l10n:page.status"},
+       "retryAfter": {"label": "@l10n:page.retryAfter", "format": "decimal", "scale": 0},
+       "fetched": {"label": "@l10n:page.fetched", "format": "dateTime", "timeZone": "local"},
+       "language": {"label": "@l10n:page.language"}
+     }},
+    {
+      "type": "result", "action": "object", "itemsKey": "items", "title": "@l10n:page.record",
+      "fields": ["title", "objectID", "accessionNumber", "artistDisplayName", "culture",
+        "objectDate", "medium", "dimensions", "department", "creditLine", "metadataDate",
+        "openImage", "rightsAndReproduction", "objectURL", "citation"],
+      "columns": {
+        "title": {"label": "@l10n:page.title"},
+        "objectID": {"label": "@l10n:page.objectID"},
+        "accessionNumber": {"label": "@l10n:page.accession"},
+        "artistDisplayName": {"label": "@l10n:page.artist"},
+        "culture": {"label": "@l10n:page.culture"},
+        "objectDate": {"label": "@l10n:page.objectDate"},
+        "medium": {"label": "@l10n:page.medium"},
+        "dimensions": {"label": "@l10n:page.dimensions"},
+        "department": {"label": "@l10n:page.department"},
+        "creditLine": {"label": "@l10n:page.credit"},
+        "metadataDate": {"label": "@l10n:page.revision"},
+        "openImage": {"label": "@l10n:page.openImage"},
+        "rightsAndReproduction": {"label": "@l10n:page.rights"},
+        "objectURL": {"label": "@l10n:page.original"},
+        "citation": {"label": "@l10n:page.citation", "format": "lines"}
+      }
+    },
+    {"type": "text", "text": "@l10n:page.rightsHelp"}
+  ]
+}
