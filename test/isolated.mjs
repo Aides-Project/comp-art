@@ -15,7 +15,8 @@ const [zip, mode] = process.argv.slice(2)
 const { AIDES_COMPONENT_CLI: cli, AIDES_DEBUG_SERVER: server } = process.env
 assert(zip && server && cli && isAbsolute(server) && isAbsolute(cli))
 assert(mode === undefined || mode === '--public')
-const { manageRequest } = await import(new URL('./lib/isolated.mts', pathToFileURL(cli)))
+const { manageRequest, planWidgetPlacement, checkWidgetPlacement } =
+  await import(new URL('./lib/isolated.mts', pathToFileURL(cli)))
 const check = (...args) => JSON.parse(execFileSync(process.execPath, [cli, ...args]))
 assert.equal(check('verify', zip, zip + '.sha256').ok, true)
 const { manifest, hostRequirements } = check('inspect', zip)
@@ -46,7 +47,7 @@ const call = async (route, body, denied = false) => {
   if (denied) {
     assert.ok([400, 403, 409].includes(reply.status), 'Expected denial for ' + body.action + ', got ' + reply.status)
     await reply.body.cancel()
-    return
+    return reply.status
   }
   assert.ok(reply.ok, [route, body?.action, body?.operation, reply.status].join(' '))
   return reply.json()
@@ -63,7 +64,8 @@ try {
   assert(token)
   const area = id()
   await call('areas', { name: 'Temporary gallery', icon: 'book', id: area })
-  const api = (action, fields) => call('components/manage', manageRequest(action, fields, hostRequirements))
+  const api = (action, fields, denied = false) =>
+    call('components/manage', manageRequest(action, fields, hostRequirements), denied)
   const catalog = () => api('catalog', { area, localeCapability: 3 })
   const change = async (action, fields) => api(action, { revision: (await catalog()).revision, ...fields })
   const initial = await catalog()
@@ -96,20 +98,30 @@ try {
     const detail = 'object'
     const bind = async (kind, extra) => {
       await change('bind', { binding: { area, installation, kind, entry, enabled: true, ...extra } })
-      const row = (await catalog()).bindings.find(b => b.installation === installation && b.kind === kind && b.entry === entry)
+      const snapshot = await catalog()
+      const row = snapshot.bindings.find(b => b.installation === installation && b.kind === kind && b.entry === entry)
       assert(row)
-      return row
+      return { row, snapshot }
     }
     const { dataset } = await change('createDataset', { area, installation, entry, name: entry })
-    const grant = await bind('connector', {
+    const { row: grant } = await bind('connector', {
       slots: { [entry]: { dataset, permissions: ['read', 'manage'] } },
       operations: mode ? ['saved', 'departments', search, detail, 'save', 'remove'] : ['saved', detail],
       dataPurposes: mode ? ['display', 'storage'] : ['display']
     })
     const pages = {}
     for (const kind of ['view', 'widget']) {
-      const surface = await bind(kind, { connector: grant.id })
+      const { row: surface, snapshot } = await bind(kind, { connector: grant.id })
       const scope = { area, binding: surface.id, version: surface.version, presentationVersion: 4 }
+      if (kind === 'widget') {
+        const placement = planWidgetPlacement(snapshot, surface, id())
+        if (placement) {
+          assert.equal(await api('page', scope, true), 403)
+          const receipt = await api('widgetLayout', placement)
+          checkWidgetPlacement(await catalog(), placement, receipt)
+          console.log(entry, 'rejected hidden Widget page and verified dashboard placement')
+        }
+      }
       const { page } = await api('page', scope)
       assert.deepEqual(page, kind === 'widget' ? liveWidget : load('views/met.json'))
       pages[kind] = scope
