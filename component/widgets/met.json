@@ -1,6 +1,39 @@
 {
   "presentationVersion": 4,
   "title": "@l10n:widget.met.name",
+  "size": "medium",
+  "widgetPresentation": {
+    "version": 1,
+    "variants": {
+      "small": { "maxRows": 1 },
+      "medium": { "maxRows": 3 },
+      "large": { "maxRows": 6 }
+    },
+    "sample": {
+      "rows": [
+        {
+          "title": "@l10n:widget.met.sample.harbor.title",
+          "value": "@l10n:widget.met.sample.harbor.fetched",
+          "detail": "@l10n:widget.met.sample.harbor.objectID"
+        },
+        {
+          "title": "@l10n:widget.met.sample.bamboo.title",
+          "value": "@l10n:widget.met.sample.bamboo.fetched",
+          "detail": "@l10n:widget.met.sample.bamboo.objectID"
+        },
+        {
+          "title": "@l10n:widget.met.sample.bowl.title",
+          "value": "@l10n:widget.met.sample.bowl.fetched",
+          "detail": "@l10n:widget.met.sample.bowl.objectID"
+        },
+        {
+          "title": "@l10n:widget.met.sample.pines.title",
+          "value": "@l10n:widget.met.sample.pines.fetched",
+          "detail": "@l10n:widget.met.sample.pines.objectID"
+        }
+      ]
+    }
+  },
   "target": "met",
   "accessibility": "@l10n:tile.accessibility",
   "emptyState": "@l10n:tile.empty",

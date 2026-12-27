@@ -95,3 +95,30 @@ test('English and Simplified Chinese distinguish a snapshot from current image r
   assert.notEqual(en[widget.emptyState.slice(6)], en[widget.errorState.slice(6)])
   assert.notEqual(zh[widget.emptyState.slice(6)], zh[widget.errorState.slice(6)])
 })
+
+test('all three sizes preview the same newest-first synthetic works in both languages', () => {
+  const { version, variants, sample } = widget.widgetPresentation
+  assert.equal(widget.size, 'medium')
+  assert.equal(version, 1)
+  assert.deepEqual(variants, { small: { maxRows: 1 }, medium: { maxRows: 3 }, large: { maxRows: 6 } })
+  const rows = sample.rows
+  assert.equal(rows.length, 4)
+  for (const locale of ['en', 'zh-Hans']) {
+    const messages = load('locales/' + locale + '.json')
+    const works = rows.map(row => {
+      assert.deepEqual(Object.keys(row).sort(), ['detail', 'title', 'value'])
+      return Object.fromEntries(Object.entries(row).map(([key, reference]) => {
+        assert.match(reference, /^@l10n:widget\.met\.sample\./)
+        const text = messages[reference.slice(6)]
+        assert.ok(text?.trim())
+        assert.doesNotMatch(text, /:\/\/|[$<>{}]|@l10n:/)
+        return [key, text]
+      }))
+    })
+    assert.equal(new Set(works.map(work => work.title)).size, rows.length)
+    assert.deepEqual(works.map(work => work.value), locale === 'en'
+      ? ['May 18', 'May 16', 'May 12', 'May 9']
+      : ['5月18日', '5月16日', '5月12日', '5月9日'])
+    for (const { detail } of works) assert.match(detail, /^(Object|作品) ID [1-9][0-9]*$/)
+  }
+})

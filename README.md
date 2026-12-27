@@ -10,7 +10,7 @@ Search The Metropolitan Museum of Art collection, compare works by date and medi
 
 - Look up a department number and search with a keyword, artist or culture, date range, medium and image filter. Results are object IDs. Open a single ID to see its accession number, original title, creator, date text, materials, dimensions, rights information and source page.
 - Preview an eligible Open Access image in a supported native client. When an image is missing, restricted or no longer available, use the catalog details and museum link.
-- Save a dated citation in your workspace. The read-only widget shows up to 20 recent local records. Expand a record for its source and citation. Check the current record in Art before reuse.
+- Save a dated citation in your workspace. The read-only widget reads up to 20 recent local records. Open Art to review the full citations. Check the current record in Art before reuse.
 
 ## Getting started
 
@@ -18,7 +18,7 @@ Search The Metropolitan Museum of Art collection, compare works by date and medi
 2. In **Explore The Met**, use **List departments** and enter the number in **Department ID**, or enter an English search term. Use a keyword for the artist or culture filter. Supply both years for a date range. Approve the search and use the next page only with the same filters and page size. After edits or an expired page, start a new search.
 3. Copy a result ID into the object ID field and request the work. Check the original date wording and credit line. Copy the citation and compare it with another ID. A supported host can ask you to confirm opening the original record. A saved snapshot only shows its address. If a preview expires or fails, open the work again to recheck access.
 4. To keep a citation, first enable storage and allow local changes in the source settings. Read the work again and approve saving within five minutes on the same device. Use **Compare saved captions** to review the dates and techniques together. Skip 20 or 40 records and reload for older groups. Return to zero for the newest. Expand one row to remove it. On a conflict or missing receipt, refresh the list and check its contents before retrying.
-5. Add **Saved works from The Met** to the dashboard using the same source and dataset. Reloading reads only the workspace, ordered by retrieval time. The widget cannot fetch images, share with Chat or edit bookmarks. Disable the source in the Area to stop access. Copy any needed citations before revoking storage or removing the binding.
+5. In **Edit widgets**, preview **Saved works from The Met** in small (1 × 1), medium (2 × 1, default) or large (2 × 2). The preview uses fictional works and reads neither your bookmarks nor the museum catalog. Add the widget to the dashboard using the same source and dataset. Reloading reads only the workspace, ordered by retrieval time. The widget cannot fetch images, share with Chat or edit bookmarks. Disable the source in the Area to stop access. Copy any needed citations before revoking storage or removing the binding.
 
 ## Examples
 
@@ -28,7 +28,7 @@ Ask **Compare works at The Met** in Chat for a one-line caption per work, includ
 
 ## Requirements
 
-Use Aides 0.8.6 or later with presentation 4 and the reviewed Met adapter. The client and workspace host both need service v1, ecosystemServices v2 and serviceGroups v1. Upgrade an incompatible endpoint before enabling Art. Official distribution requires an approved catalog entry. The [public collection API](https://metmuseum.github.io/) needs internet access, with no museum login, key or paid subscription. Controls are available in English and Simplified Chinese. The museum supplies the original metadata.
+Use Aides 0.8.6 or later with presentation 4 and the reviewed Met adapter. The client and workspace host both need service v1, ecosystemServices v2, serviceGroups v1 and widgetPresentation v1. Upgrade an incompatible endpoint before enabling Art. Official distribution requires an approved catalog entry. The [public collection API](https://metmuseum.github.io/) needs internet access, with no museum login, key or paid subscription. Controls are available in English and Simplified Chinese. The museum supplies the original metadata.
 
 Search begins at offset zero. The default page has up to 100 IDs and the maximum is 500. Narrow the search if the total exceeds 10,000. A missing record need not stop other checks. On a timeout or disconnection, retry only after recovery. Respect the displayed retry interval on rate limits or service interruptions, waiting at least five seconds. The host shares a budget of at most 80 requests per second across museum operations.
 
@@ -42,7 +42,7 @@ Under [The Met’s Open Access policy](https://www.metmuseum.org/policies/image-
 
 ## Development
 
-Use Node.js 24.12 or later. Set AIDES_COMPONENT_CLI to the absolute path of cli/index.mts in the [pinned tools checkout](https://github.com/Aides-Project/components/tree/62a415fbe88026cf3556d43ffaf778fe7aac7020). Use the CLI and SDK from that same revision. Before installation, check that `inspect` lists service v1, ecosystemServices v2 and serviceGroups v1 under hostRequirements.
+Use Node.js 24.12 or later. For the unreleased source, set AIDES_COMPONENT_CLI to the absolute path of cli/index.mts in a reviewed checkout supporting connectors/ and widgetPresentation v1. For Art 1.0.0 as released, use the [pinned tools checkout](https://github.com/Aides-Project/components/tree/62a415fbe88026cf3556d43ffaf778fe7aac7020). Use the CLI and SDK from that same revision. Before installation, check that `inspect` lists service v1, ecosystemServices v2 and serviceGroups v1 under hostRequirements, plus widgetPresentation v1 for the unreleased source.
 
 ~~~sh
 node "$AIDES_COMPONENT_CLI" inspect

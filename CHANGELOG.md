@@ -2,6 +2,14 @@
 
 ## Unreleased
 
+### Added
+
+- Preview saved works in three widget sizes. The gallery uses fictional records without reading bookmarks or contacting The Met.
+
+### Upgrade
+
+- Update Aides on both the client and workspace host to 0.8.6 or later. The new connector directory and widget previews require no additional permissions.
+
 ## 1.0.0
 
 ### Added

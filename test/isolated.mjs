@@ -20,7 +20,7 @@ const check = (...args) => JSON.parse(execFileSync(process.execPath, [cli, ...ar
 assert.equal(check('verify', zip, zip + '.sha256').ok, true)
 const { manifest, hostRequirements } = check('inspect', zip)
 assert.equal(manifest.id, 'art')
-assert.deepEqual(hostRequirements, { service: 1, ecosystemServices: 2, serviceGroups: 1 })
+assert.deepEqual(hostRequirements, { service: 1, ecosystemServices: 2, serviceGroups: 1, widgetPresentation: 1 })
 const listener = createServer().listen(0, '127.0.0.1')
 await once(listener, 'listening')
 const port = listener.address().port
@@ -64,16 +64,29 @@ try {
   const area = id()
   await call('areas', { name: 'Temporary gallery', icon: 'book', id: area })
   const api = (action, fields) => call('components/manage', manageRequest(action, fields, hostRequirements))
-  const catalog = () => api('catalog', { area })
+  const catalog = () => api('catalog', { area, localeCapability: 3 })
   const change = async (action, fields) => api(action, { revision: (await catalog()).revision, ...fields })
   const initial = await catalog()
   assert.equal(initial.installations.length, 0)
-  for (const [key, value] of Object.entries(hostRequirements)) assert.equal(initial.hostCapabilities[key], value)
+  for (const [key, value] of Object.entries(hostRequirements)) assert.equal(initial.hostCapabilities[key], value, `Missing or incompatible host capability: ${key}`)
   const { installation, generation } = await change('install', { zip: readFileSync(zip).toString('base64') })
   const [installed] = (await catalog()).installations
   assert.equal(installed.id, installation)
   assert.equal(installed.generation, generation)
   assert.deepEqual(installed.hostRequirements, hostRequirements)
+  // Before a binding exists, only static preview data can reach the gallery.
+  const load = path => JSON.parse(readFileSync(new URL('../component/' + path, import.meta.url)))
+  const { widgetPresentation, ...liveWidget } = load('widgets/met.json')
+  assert.deepEqual(installed.widgetTemplates, { met: { size: liveWidget.size, widgetPresentation } })
+  for (const locale of ['en', 'zh-Hans']) {
+    const messages = load('locales/' + locale + '.json')
+    for (const row of widgetPresentation.sample.rows) {
+      for (const ref of Object.values(row)) {
+        const key = ref.slice(6)
+        assert.equal(installed.locales[locale][key], messages[key])
+      }
+    }
+  }
   const membership = { area, installation, generation, workspaceID: initial.workspaceID }
   await change('join', membership)
 
@@ -98,7 +111,7 @@ try {
       const surface = await bind(kind, { connector: grant.id })
       const scope = { area, binding: surface.id, version: surface.version, presentationVersion: 4 }
       const { page } = await api('page', scope)
-      assert.deepEqual(page, JSON.parse(readFileSync(new URL('../component/' + kind + 's/' + entry + '.json', import.meta.url))))
+      assert.deepEqual(page, kind === 'widget' ? liveWidget : load('views/met.json'))
       pages[kind] = scope
     }
     let approval
