@@ -3,7 +3,7 @@
   "id": "art",
   "name": "Art",
   "version": "1.0.0",
-  "minAidesVersion": "0.8.3",
+  "minAidesVersion": "0.8.6",
   "description": "Browse artworks and check image rights in The Met collection.",
   "license": "MIT",
   "keywords": [
@@ -20,7 +20,7 @@
     {
       "id": "met",
       "name": "The Metropolitan Museum of Art",
-      "entry": "connector/met.json"
+      "entry": "connectors/met.json"
     }
   ],
   "views": [

@@ -28,7 +28,7 @@ Ask **Compare works at The Met** in Chat for a one-line caption per work, includ
 
 ## Requirements
 
-Use Aides 0.8.3 or later with presentation 4 and the reviewed Met adapter. The client and workspace host both need service v1, ecosystemServices v2 and serviceGroups v1. Upgrade an incompatible endpoint before enabling Art. Official distribution requires an approved catalog entry. The [public collection API](https://metmuseum.github.io/) needs internet access, with no museum login, key or paid subscription. Controls are available in English and Simplified Chinese. The museum supplies the original metadata.
+Use Aides 0.8.6 or later with presentation 4 and the reviewed Met adapter. The client and workspace host both need service v1, ecosystemServices v2 and serviceGroups v1. Upgrade an incompatible endpoint before enabling Art. Official distribution requires an approved catalog entry. The [public collection API](https://metmuseum.github.io/) needs internet access, with no museum login, key or paid subscription. Controls are available in English and Simplified Chinese. The museum supplies the original metadata.
 
 Search begins at offset zero. The default page has up to 100 IDs and the maximum is 500. Narrow the search if the total exceeds 10,000. A missing record need not stop other checks. On a timeout or disconnection, retry only after recovery. Respect the displayed retry interval on rate limits or service interruptions, waiting at least five seconds. The host shares a budget of at most 80 requests per second across museum operations.
 

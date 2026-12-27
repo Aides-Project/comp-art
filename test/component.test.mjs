@@ -1,7 +1,7 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import manifest from '../component/component.json' with { type: 'json' }
-import met from '../component/connector/met.json' with { type: 'json' }
+import met from '../component/connectors/met.json' with { type: 'json' }
 import fixtures from './fixtures/contracts.json' with { type: 'json' }
 
 const operations = Object.fromEntries(met.operations.map(op => [op.id, op]))
@@ -12,8 +12,8 @@ test('Art declares a single no-login source on the v1 host', () => {
   assert.equal(manifest.id, 'art')
   assert.equal(manifest.schemaVersion, 1)
   assert.equal(manifest.version, '1.0.0')
-  assert.equal(manifest.minAidesVersion, '0.8.3')
-  assert.deepEqual(manifest.connectors.map(c => [c.id, c.entry]), [['met', 'connector/met.json']])
+  assert.equal(manifest.minAidesVersion, '0.8.6')
+  assert.deepEqual(manifest.connectors.map(c => [c.id, c.entry]), [['met', 'connectors/met.json']])
   assert.equal(met.resources, undefined)
   assert.equal(met.connections, undefined)
   assert.equal(met.operations.length, Object.keys(operations).length)
